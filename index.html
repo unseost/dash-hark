@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>할크 AI 조직도</title>
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      body.x-night {
+        --x-bg: #0a1224;
+        --x-panel: #101b33;
+        --x-panel-2: #15233f;
+        --x-mint: #5eead4;
+        --x-mint-dim: rgba(94, 234, 212, 0.42);
+        --x-line: rgba(94, 234, 212, 0.55);
+        --x-text: #f4f7fc;
+        --x-sub: #b9c6dd;
+        --x-green: #4ade80;
+        --x-amber: #fbbf24;
+        background: radial-gradient(1200px 600px at 50% -10%, #16264a 0%, var(--x-bg) 60%) fixed, var(--x-bg);
+        color: var(--x-text);
+        font-family: var(--sans), "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      }
+      .x-title { text-align: center; padding: 28px 0 8px; }
+      .x-title h1 { margin: 0; font-size: clamp(28px, 7vw, 40px); font-weight: 700; letter-spacing: -0.02em; color: var(--x-text); }
+      .x-title h1::after { content: ""; display: block; width: 56px; height: 3px; margin: 12px auto 0; border-radius: 3px; background: var(--x-mint); box-shadow: 0 0 12px var(--x-mint); }
+      .x-title p { margin: 12px 0 0; font-size: 14px; color: var(--x-sub); }
+
+      .x-org { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "final" "ceo" "down1" "plan" "down2" "cols" "side" "tray"; padding-top: 16px; }
+      .x-area-final { grid-area: final; }
+      .x-area-ceo { grid-area: ceo; }
+      .x-area-down1 { grid-area: down1; }
+      .x-area-plan { grid-area: plan; }
+      .x-area-down2 { grid-area: down2; }
+      .x-area-cols { grid-area: cols; }
+      .x-area-side { grid-area: side; margin-top: 24px; }
+      .x-area-tray { grid-area: tray; margin-top: 24px; }
+
+      .x-panel {
+        position: relative;
+        background: linear-gradient(180deg, var(--x-panel-2), var(--x-panel));
+        border: 1px solid var(--x-mint-dim);
+        border-radius: var(--r-l);
+        padding: 18px;
+        box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.06), 0 0 18px rgba(94, 234, 212, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        min-width: 0;
+      }
+      .x-panel h2, .x-panel h3 { margin: 0; color: var(--x-text); font-weight: 700; letter-spacing: -0.01em; }
+      .x-panel h2 { font-size: 20px; }
+      .x-panel h3 { font-size: 17px; }
+      .x-dept { font-size: 12px; font-weight: 600; color: var(--x-mint); letter-spacing: 0.04em; margin: 0 0 4px; }
+      .x-who { display: flex; gap: 12px; align-items: center; }
+      .x-who > div { min-width: 0; }
+      .x-panel p { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--x-sub); }
+      .x-panel p strong { color: var(--x-text); font-weight: 600; }
+      .x-meta { font-size: 13px !important; color: var(--x-sub); }
+
+      .x-mascot { flex: none; width: 60px; height: 60px; animation: x-bob 2.8s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35)); }
+      .x-mascot--big { width: 76px; height: 76px; }
+      .x-mascot--sm { width: 48px; height: 48px; }
+      .x-d1 { animation-delay: -0.4s; } .x-d2 { animation-delay: -0.9s; } .x-d3 { animation-delay: -1.3s; }
+      .x-d4 { animation-delay: -1.8s; } .x-d5 { animation-delay: -2.2s; } .x-d6 { animation-delay: -2.5s; }
+      @keyframes x-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+      .x-chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--x-text); background: #1c2a47; border: 1px solid #3a4a68; }
+      .x-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-green); flex: none; }
+      .x-chip--amber { color: #fde68a; border-color: #7a5f1c; background: #2e2611; }
+      .x-chip--amber::before { background: var(--x-amber); }
+      .x-chip--green { color: #bbf7d0; border-color: #2f7a4c; background: #112b20; }
+      .x-chip--live::before { animation: x-pulse 1.8s ease-out infinite; }
+      @keyframes x-pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); } 70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+
+      .x-bubble { position: relative; display: inline-block; margin-top: 12px; padding: 8px 12px; border-radius: 14px; background: #eafff9; color: #0a1224; font-size: 13px; font-weight: 600; }
+      .x-bubble::before { content: ""; position: absolute; left: 18px; top: -6px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+
+      .x-check { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+      .x-check li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--x-text); }
+      .x-check li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 3px; border-radius: 4px; border: 1.5px solid var(--x-mint); box-shadow: 0 0 6px rgba(94, 234, 212, 0.35); }
+      .x-check--plain li::before { border-color: rgba(255, 255, 255, 0.45); box-shadow: none; }
+
+      .x-role { margin-top: 12px !important; padding: 8px 12px; border-radius: var(--r-s); background: #12302f; color: var(--x-text) !important; font-size: 13px !important; }
+
+      /* connectors */
+      .x-down { justify-self: center; width: 2px; height: 28px; background: var(--x-line); box-shadow: 0 0 8px var(--x-mint-dim); }
+      .x-report { display: flex; flex-direction: column-reverse; align-items: center; }
+      .x-report__link { position: relative; width: 2px; height: 40px; background: var(--x-line); box-shadow: 0 0 8px var(--x-mint-dim); }
+      .x-report__link span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 600; color: var(--x-mint); white-space: nowrap; padding: 2px 8px; border-radius: var(--r-pill); background: var(--x-bg); border: 1px solid var(--x-mint-dim); }
+      .x-final { width: 100%; max-width: 340px; padding: 14px 16px; border-style: dashed; }
+      .x-final h3 { font-size: 15px; }
+      .x-human { display: flex; align-items: flex-end; gap: 8px; margin-top: 10px; }
+      .x-human svg { width: 14px; height: 22px; flex: none; }
+      .x-human .x-tag { font-size: 12px; color: var(--x-sub); }
+      .x-human .x-bubble { margin: 0 0 0 4px; padding: 4px 9px; font-size: 12px; font-weight: 500; }
+      .x-human .x-bubble::before { left: -4px; top: 50%; margin-top: -5px; width: 10px; height: 10px; }
+
+      .x-ceo { max-width: 560px; width: 100%; justify-self: center; border-color: rgba(94, 234, 212, 0.7); box-shadow: 0 0 26px rgba(94, 234, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+
+      .x-cols { position: relative; display: grid; gap: 14px; margin-left: 24px; padding-left: 20px; }
+      .x-cols > .x-panel::before { content: ""; position: absolute; left: -21px; top: 40px; width: 20px; height: 2px; background: var(--x-line); }
+      .x-cols > .x-panel::after { content: ""; position: absolute; left: -21px; top: -14px; bottom: 0; width: 2px; background: var(--x-line); }
+      .x-cols > .x-panel:first-child::after { top: 0; }
+      .x-cols > .x-panel:last-child::after { bottom: auto; height: 56px; }
+      .x-area-down2 { justify-self: start; margin-left: 24px; }
+
+      .x-duo { display: grid; gap: 12px; margin-top: 12px; }
+      .x-mini { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: var(--r-m); background: #18264a; }
+      .x-mini h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--x-text); }
+      .x-mini p { margin: 4px 0 0; font-size: 13px; }
+      .x-mini .x-chip { margin-top: 6px; }
+
+      .x-topics ol { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: t; display: grid; gap: 8px; }
+      .x-topics li { counter-increment: t; display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--x-text); }
+      .x-topics li::before { content: counter(t); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 700; color: #0a1224; background: var(--x-mint); }
+
+      .x-tray { border-radius: var(--r-xl); padding: 18px; background: #0f182d; border: 1px solid #26324a; }
+      .x-tray h2 { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: var(--x-text); }
+      .x-tray ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-tray li { padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--x-mint-dim); background: var(--x-panel); font-size: 14px; color: var(--x-text); }
+      .x-tray li b { color: var(--x-mint); font-weight: 700; }
+      .x-tray li.x-wait { border-color: #8a6a1e; }
+      .x-tray li.x-wait b { color: var(--x-amber); }
+
+      .x-foot { text-align: center; padding: 32px 0 8px; font-size: 14px; color: var(--x-sub); }
+
+      @media (min-width: 1000px) {
+        .x-org {
+          grid-template-columns: 1fr minmax(0, 520px) 1fr;
+          grid-template-areas: "side ceo final" ". down1 ." "plan plan plan" ". down2 ." "cols cols cols" "tray tray tray";
+          column-gap: 0;
+        }
+        .x-area-side { margin: 0 24px 0 0; align-self: start; }
+        .x-report { flex-direction: row; align-items: center; align-self: center; }
+        .x-report__link { width: 40px; height: 2px; flex: none; }
+        .x-report__link span { left: 50%; top: -22px; transform: translateX(-50%); }
+        .x-final { max-width: none; }
+        .x-area-down2 { justify-self: center; margin-left: 0; }
+        .x-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-left: 0; padding-left: 0; padding-top: 24px; }
+        .x-cols::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: var(--x-line); box-shadow: 0 0 8px var(--x-mint-dim); }
+        .x-cols > .x-panel::before { left: 50%; top: -24px; width: 2px; height: 24px; }
+        .x-cols > .x-panel::after { display: none; }
+        .x-cols .x-panel { padding: 16px 14px; }
+        .x-cols .x-who { flex-direction: column; align-items: flex-start; gap: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-mascot, .x-chip--live::before { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="x-night">
+    <div class="page" id="top">
+      <main class="main">
+        <header class="x-title">
+          <h1>할크 AI 조직도</h1>
+          <p>AI들이 알아서 굴러가는 부업 본부 · 2026-12-02 기준</p>
+        </header>
+
+        <div class="x-org">
+          <!-- 최종확인 (사람) -->
+          <div class="x-area-final x-report">
+            <div class="x-report__link" aria-hidden="true"><span>보고</span></div>
+            <section class="x-panel x-final" aria-label="최종확인">
+              <p class="x-dept">최종확인</p>
+              <h3>사람은 여기만</h3>
+              <ul class="x-check x-check--plain">
+                <li>크몽 주문 수락</li>
+                <li>구매자 연락</li>
+                <li>돈 드는 일</li>
+              </ul>
+              <div class="x-human">
+                <svg viewBox="0 0 14 22" aria-hidden="true"><circle cx="7" cy="4" r="3" fill="#f4f7fc"/><path d="M7 8v7M3 11h8M7 15l-3 6M7 15l3 6" stroke="#f4f7fc" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+                <span class="x-tag">할크 (사람)</span>
+                <span class="x-bubble">다들 일 잘하네…</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- 총괄 -->
+          <section class="x-area-ceo x-panel x-ceo" aria-label="총괄">
+            <div class="x-who">
+              <svg class="x-mascot x-mascot--big" viewBox="0 0 64 64" aria-hidden="true">
+                <ellipse cx="24" cy="59" rx="6" ry="3" fill="#fb923c"/><ellipse cx="40" cy="59" rx="6" ry="3" fill="#fb923c"/>
+                <ellipse cx="32" cy="36" rx="23" ry="23" fill="#3b5bab"/>
+                <ellipse cx="32" cy="41" rx="15" ry="16" fill="#f8fafc"/>
+                <circle cx="25" cy="28" r="3.2" fill="#0a1224"/><circle cx="39" cy="28" r="3.2" fill="#0a1224"/>
+                <circle cx="26" cy="27" r="1" fill="#fff"/><circle cx="40" cy="27" r="1" fill="#fff"/>
+                <path d="M28 33h8l-4 4z" fill="#fb923c"/>
+                <circle cx="21" cy="35" r="2.5" fill="#fda4af" opacity=".8"/><circle cx="43" cy="35" r="2.5" fill="#fda4af" opacity=".8"/>
+                <path d="M30 42h4l-1 2 2 8-3 3-3-3 2-8z" fill="#ef4444"/>
+                <path d="M22 13l4-6 6 5 6-5 4 6z" fill="#fbbf24"/>
+              </svg>
+              <div>
+                <p class="x-dept">총괄 · CEO</p>
+                <h2>하크</h2>
+                <span class="x-chip x-chip--green x-chip--live">가동중</span>
+              </div>
+            </div>
+            <span class="x-bubble">전부 내가 체크할게요</span>
+            <p class="x-role">역할: 모든 팀 결과를 확인하는 담당</p>
+            <ul class="x-check">
+              <li>오늘 주제 확인</li>
+              <li>업로드 결과 확인</li>
+              <li>크몽 메일 확인</li>
+              <li>문제 생기면 사람에게 보고</li>
+            </ul>
+          </section>
+
+          <div class="x-area-down1 x-down" aria-hidden="true"></div>
+
+          <!-- 기획부 -->
+          <section class="x-area-plan x-panel" aria-label="기획부">
+            <div class="x-who">
+              <svg class="x-mascot x-d1" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M12 22L14 6l13 10zM52 22L50 6 37 16z" fill="#fb923c"/>
+                <path d="M15 18l1-7 6 5zM49 18l-1-7-6 5z" fill="#fecaca"/>
+                <circle cx="32" cy="36" r="23" fill="#fb923c"/>
+                <ellipse cx="32" cy="44" rx="12" ry="9" fill="#ffedd5"/>
+                <circle cx="24" cy="32" r="3" fill="#0a1224"/><circle cx="40" cy="32" r="3" fill="#0a1224"/>
+                <circle cx="25" cy="31" r="1" fill="#fff"/><circle cx="41" cy="31" r="1" fill="#fff"/>
+                <path d="M30 39h4l-2 2z" fill="#f43f5e"/>
+                <path d="M32 41q-2 4-5 2M32 41q2 4 5 2" stroke="#7c2d12" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <path d="M8 38h10M8 43h10M46 38h10M46 43h10" stroke="#7c2d12" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <p class="x-dept">기획부</p>
+                <h3>토피</h3>
+                <span class="x-chip x-chip--green">오늘의 주제를 정하는 중</span>
+              </div>
+            </div>
+            <p>생활 꿀팁 · 자취 레시피 · 재테크 · 건강 · 자기계발 중에서 <strong>매일 하나씩</strong> 고름.</p>
+          </section>
+
+          <div class="x-area-down2 x-down" aria-hidden="true"></div>
+
+          <!-- 부서들 -->
+          <div class="x-area-cols x-cols">
+            <section class="x-panel" aria-label="인스타그램부">
+              <div class="x-who">
+                <svg class="x-mascot x-d2" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M32 12V5" stroke="#f9a8d4" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="#fde047"/>
+                  <rect x="9" y="12" width="46" height="44" rx="16" fill="#f472b6"/>
+                  <rect x="15" y="20" width="34" height="22" rx="9" fill="#1e1b4b"/>
+                  <circle cx="25" cy="31" r="3.5" fill="#5eead4"/><circle cx="39" cy="31" r="3.5" fill="#5eead4"/>
+                  <path d="M27 48q5 4 10 0" stroke="#831843" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <rect x="4" y="28" width="5" height="12" rx="2.5" fill="#db2777"/><rect x="55" y="28" width="5" height="12" rx="2.5" fill="#db2777"/>
+                </svg>
+                <div>
+                  <p class="x-dept">인스타그램부</p>
+                  <h3>릴리</h3>
+                </div>
+              </div>
+              <p class="x-meta">@dinosaur.4876090</p>
+              <p>매일 <strong>09:00</strong> 릴스 5개 자동 업로드</p>
+              <span class="x-chip x-chip--green">오늘 5/5 완료</span>
+            </section>
+
+            <section class="x-panel" aria-label="스레드부">
+              <div class="x-who">
+                <svg class="x-mascot x-d3" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="14" cy="17" r="8" fill="#a16207"/><circle cx="50" cy="17" r="8" fill="#a16207"/>
+                  <circle cx="14" cy="17" r="4" fill="#fcd34d"/><circle cx="50" cy="17" r="4" fill="#fcd34d"/>
+                  <circle cx="32" cy="36" r="23" fill="#b45309"/>
+                  <ellipse cx="32" cy="43" rx="11" ry="8" fill="#fde68a"/>
+                  <circle cx="24" cy="32" r="3" fill="#0a1224"/><circle cx="40" cy="32" r="3" fill="#0a1224"/>
+                  <circle cx="25" cy="31" r="1" fill="#fff"/><circle cx="41" cy="31" r="1" fill="#fff"/>
+                  <ellipse cx="32" cy="40" rx="3.5" ry="2.5" fill="#451a03"/>
+                  <path d="M29 45q3 3 6 0" stroke="#451a03" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <p class="x-dept">스레드부</p>
+                  <h3>스레디</h3>
+                </div>
+              </div>
+              <p class="x-meta">@dinosaur.4876090</p>
+              <p>매일 <strong>10:00</strong> 글 5개 (영상·이미지 6장)</p>
+              <span class="x-chip x-chip--green">오늘 5/5 완료</span>
+            </section>
+
+            <section class="x-panel" aria-label="유튜브 쇼츠부">
+              <div class="x-who">
+                <svg class="x-mascot x-d4" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M32 8L39 24.3 56.7 26 43.4 37.7 47.3 55 32 46 16.7 55 20.6 37.7 7.3 26 25 24.3Z" fill="#facc15" stroke="#facc15" stroke-width="5" stroke-linejoin="round"/>
+                  <circle cx="27" cy="32" r="2.6" fill="#0a1224"/><circle cx="37" cy="32" r="2.6" fill="#0a1224"/>
+                  <circle cx="27.8" cy="31.2" r=".9" fill="#fff"/><circle cx="37.8" cy="31.2" r=".9" fill="#fff"/>
+                  <path d="M29 37q3 3 6 0" stroke="#713f12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <circle cx="22" cy="37" r="2.2" fill="#fb923c" opacity=".7"/><circle cx="42" cy="37" r="2.2" fill="#fb923c" opacity=".7"/>
+                </svg>
+                <div>
+                  <p class="x-dept">유튜브 쇼츠부</p>
+                  <h3>쇼티 <span class="x-meta">· 신입</span></h3>
+                </div>
+              </div>
+              <p>릴스를 쇼츠로도 올릴 예정. 채널 확인 대기.</p>
+              <span class="x-chip x-chip--amber">입사 준비중</span>
+            </section>
+
+            <section class="x-panel" aria-label="크몽 판매부">
+              <p class="x-dept">크몽 판매부</p>
+              <h3>몽이 &amp; 북이</h3>
+              <div class="x-duo">
+                <div class="x-mini">
+                  <svg class="x-mascot x-mascot--sm x-d5" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M10 40c0-16 10-30 22-30s22 14 22 30c0 10-8 16-22 16S10 50 10 40z" fill="#2dd4bf"/>
+                    <circle cx="25" cy="30" r="3" fill="#0a1224"/><circle cx="39" cy="30" r="3" fill="#0a1224"/>
+                    <circle cx="26" cy="29" r="1" fill="#fff"/><circle cx="40" cy="29" r="1" fill="#fff"/>
+                    <path d="M29 35q3 3 6 0" stroke="#134e4a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <rect x="20" y="40" width="24" height="15" rx="3" fill="#f8fafc"/>
+                    <path d="M20 42l12 8 12-8" stroke="#94a3b8" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+                  </svg>
+                  <div>
+                    <h4>몽이</h4>
+                    <p>1시간마다 주문·문의 메일 확인</p>
+                    <span class="x-chip">새 주문 없음</span>
+                  </div>
+                </div>
+                <div class="x-mini">
+                  <svg class="x-mascot x-mascot--sm x-d6" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="12" y="8" width="42" height="50" rx="8" fill="#f8fafc"/>
+                    <rect x="9" y="6" width="42" height="50" rx="8" fill="#8b5cf6"/>
+                    <rect x="9" y="6" width="8" height="50" rx="4" fill="#6d28d9"/>
+                    <circle cx="27" cy="27" r="3" fill="#0a1224"/><circle cx="40" cy="27" r="3" fill="#0a1224"/>
+                    <circle cx="28" cy="26" r="1" fill="#fff"/><circle cx="41" cy="26" r="1" fill="#fff"/>
+                    <path d="M30 33q3.5 3 7 0" stroke="#2e1065" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <circle cx="23" cy="32" r="2.2" fill="#f9a8d4" opacity=".8"/><circle cx="44" cy="32" r="2.2" fill="#f9a8d4" opacity=".8"/>
+                  </svg>
+                  <div>
+                    <h4>북이</h4>
+                    <p>전자책 「코딩 몰라도 AI로 내 폰 앱 만들기」 <strong>13,000원</strong></p>
+                    <span class="x-chip x-chip--amber">심사중</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="x-panel" aria-label="품질부">
+              <div class="x-who">
+                <svg class="x-mascot x-d1" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M44 44l13 13" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="28" cy="28" r="21" fill="#38bdf8"/>
+                  <circle cx="28" cy="28" r="15" fill="#e0f2fe"/>
+                  <circle cx="22" cy="26" r="2.8" fill="#0a1224"/><circle cx="34" cy="26" r="2.8" fill="#0a1224"/>
+                  <circle cx="22.8" cy="25.2" r=".9" fill="#fff"/><circle cx="34.8" cy="25.2" r=".9" fill="#fff"/>
+                  <path d="M25 32q3 3 6 0" stroke="#0c4a6e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <path d="M17 15q4-4 9-4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+                </svg>
+                <div>
+                  <p class="x-dept">품질부</p>
+                  <h3>체키</h3>
+                </div>
+              </div>
+              <p>업로드 전 썸네일 · 커버 · 오타 확인</p>
+              <span class="x-chip x-chip--green x-chip--live">가동중</span>
+            </section>
+          </div>
+
+          <!-- 오늘의 주제 -->
+          <aside class="x-area-side x-panel x-topics" aria-label="오늘의 주제">
+            <p class="x-dept">기획부 픽</p>
+            <h3>오늘의 주제 (12/2)</h3>
+            <ol>
+              <li>옷장 정리</li>
+              <li>10분 김치볶음밥</li>
+              <li>가계부 작심삼일 탈출</li>
+              <li>겨울철 건조함 줄이는 습관</li>
+              <li>할 일 우선순위 정하는 법</li>
+            </ol>
+          </aside>
+
+          <!-- 완성 트레이 -->
+          <section class="x-area-tray x-tray" aria-label="완성 트레이">
+            <h2>완성 트레이</h2>
+            <ul>
+              <li>릴스 <b>5개</b></li>
+              <li>스레드 <b>5개</b></li>
+              <li>누적 릴스 <b>15개</b></li>
+              <li>누적 스레드 <b>10개</b></li>
+              <li class="x-wait">전자책 <b>1권</b> 심사중</li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="x-foot">매출은 아직 0원. 그래도 매일 올리고 있어요 😎</p>
+      </main>
+    </div>
+    <script src="hark.js"></script>
+  </body>
+</html>
